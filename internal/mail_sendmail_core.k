@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_sendmail_core;
 import std;
 
 // Safe sendmail address: non-empty, no leading '-', no whitespace/CRLF/shell metachars, contains '@'

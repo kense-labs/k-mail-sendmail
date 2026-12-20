@@ -1,6 +1,6 @@
 namespace mail_sendmail;
 import std;
-import .internal.core;
+import .internal.mail_sendmail_core;
 
 struct DeliverReceipt {
     ok:             bool = false,
@@ -25,7 +25,7 @@ fn deliver(
     max_rcpts: i64,
     max_bytes: i64,
 ) -> DeliverReceipt {
-    if !core::safe_env_addr(sender) {
+    if !mail_sendmail_core::safe_env_addr(sender) {
         return DeliverReceipt { ok: false, rc: 1, .. };
     }
     if max_rcpts < 1 || rcpts.len == 0 {
@@ -36,7 +36,7 @@ fn deliver(
     for i in 0..rcpts.len + 1 {
         if i == rcpts.len || rcpts[i] == 44 {
             let r = rcpts[start..i];
-            if !core::safe_env_addr(r) {
+            if !mail_sendmail_core::safe_env_addr(r) {
                 return DeliverReceipt { ok: false, rc: 2, .. };
             }
             rcpt_count += 1;
