@@ -17,5 +17,17 @@ fn main() {
     // 03: zero-byte message allowed
     let r0 = mail_sendmail::deliver("bot@k.io", "a@k.io", 0, 1, 100);
     assert(r0.ok && r0.bytes_queued == 0);
+    // diagnostic coverage
+    assert(mail_sendmail::sendmail_diagnostic(0) == "ok");
+    assert(mail_sendmail::sendmail_diagnostic(1) == "unsafe_envelope_sender");
+    assert(mail_sendmail::sendmail_diagnostic(2) == "invalid_or_unsafe_recipients");
+    assert(mail_sendmail::sendmail_diagnostic(3) == "message_size_exceeds_limit");
+    assert(mail_sendmail::sendmail_diagnostic(99) == "unknown_sendmail_error");
+    assert(mail_sendmail::sendmail_diagnostic(-1) == "unknown_sendmail_error");
+    // edge coverage
+    let e4 = mail_sendmail::deliver("bot@k.io", "", 100, 2, 1024);
+    assert(!e4.ok && e4.rc == 2);
+    let e5 = mail_sendmail::deliver("bot@k.io", "-bad@k.io", 100, 2, 1024);
+    assert(!e5.ok && e5.rc == 2);
     print("E2E OK");
 }
