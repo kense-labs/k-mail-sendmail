@@ -1,6 +1,6 @@
 # k-mail-sendmail
 
-K0537 · 本地投递接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0537 · 本地投递接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 本地 MTA sendmail 投递校验：验证发件人与收件人信封地址（防注入与命令行选项 `-` 注入）、收件人数及邮件体积上限。
 
@@ -11,7 +11,7 @@ K0537 · 本地投递接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_sendmail;`：
 
 ```sh
-k add kense-labs/k-mail-sendmail --version "^0.1.0"
+k add kense-labs/k-mail-sendmail --version "^0.1.1"
 k lock
 k audit
 ```
