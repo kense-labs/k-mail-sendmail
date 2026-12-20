@@ -1,0 +1,8 @@
+{
+  "scope": "本地 MTA sendmail 投递校验：验证发件人与收件人信封地址（防注入与命令行选项 `-` 注入）、收件人数及邮件体积上限。",
+  "domain": "合法信封、选项注入 `-f`、CRLF 注入、收件人数量与最大邮件体积组合。",
+  "mutant": [
+    "rcpt_count < 1 || rcpt_count > max_rcpts",
+    "rcpt_count < 1 || rcpt_count > max_rcpts + 1"
+  ]
+}
