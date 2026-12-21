@@ -9,7 +9,7 @@ struct DeliverReceipt {
     bytes_queued:   i64  = 0,
 }
 
-fn sendmail_diagnostic(rc: i64) -> const u8[:] {
+inline fn sendmail_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsafe_envelope_sender"; }
     if rc == 2 { return "invalid_or_unsafe_recipients"; }
@@ -18,7 +18,7 @@ fn sendmail_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // rcpts separated by ','
-fn deliver(
+inline fn deliver(
     sender:    const u8[:],
     rcpts:     const u8[:],
     msg_bytes: i64,
@@ -35,7 +35,7 @@ fn deliver(
     var start:      i64 = 0;
     for i in 0..rcpts.len + 1 {
         if i == rcpts.len || rcpts[i] == 44 {
-            let r = rcpts[start..i];
+            let r = mail_sendmail_core::_k_sub(rcpts[..], start, i);
             if !mail_sendmail_core::safe_env_addr(r) {
                 return DeliverReceipt { ok: false, rc: 2, .. };
             }
